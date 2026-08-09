@@ -264,6 +264,9 @@ public final class CvDtos {
         private List<String> competencesHumaines;
         private List<ProjetDto> projets;
         private List<LangueDto> langues;
+        private List<String> interets;
+        private String permisConduire;
+        private String disponibilite;
 
         public String getTitreProfessionnel() {
             return titreProfessionnel;
@@ -287,6 +290,30 @@ public final class CvDtos {
 
         public void setCompetencesHumaines(List<String> competencesHumaines) {
             this.competencesHumaines = competencesHumaines;
+        }
+
+        public List<String> getInterets() {
+            return interets;
+        }
+
+        public void setInterets(List<String> interets) {
+            this.interets = interets;
+        }
+
+        public String getPermisConduire() {
+            return permisConduire;
+        }
+
+        public void setPermisConduire(String permisConduire) {
+            this.permisConduire = permisConduire;
+        }
+
+        public String getDisponibilite() {
+            return disponibilite;
+        }
+
+        public void setDisponibilite(String disponibilite) {
+            this.disponibilite = disponibilite;
         }
 
         public LocalDate getDateNaissance() {
@@ -391,6 +418,9 @@ public final class CvDtos {
         private List<String> competencesHumaines;
         private List<ProjetDto> projets;
         private List<LangueDto> langues;
+        private List<String> interets;
+        private String permisConduire;
+        private String disponibilite;
 
         public List<String> getCompetencesHumaines() {
             return competencesHumaines;
@@ -398,6 +428,30 @@ public final class CvDtos {
 
         public void setCompetencesHumaines(List<String> competencesHumaines) {
             this.competencesHumaines = competencesHumaines;
+        }
+
+        public List<String> getInterets() {
+            return interets;
+        }
+
+        public void setInterets(List<String> interets) {
+            this.interets = interets;
+        }
+
+        public String getPermisConduire() {
+            return permisConduire;
+        }
+
+        public void setPermisConduire(String permisConduire) {
+            this.permisConduire = permisConduire;
+        }
+
+        public String getDisponibilite() {
+            return disponibilite;
+        }
+
+        public void setDisponibilite(String disponibilite) {
+            this.disponibilite = disponibilite;
         }
 
         public Long getId() {

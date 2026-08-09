@@ -70,6 +70,9 @@ public class CvProfilService {
         profil.setCompetencesHumainesJson(ecrireJson(request.getCompetencesHumaines()));
         profil.setProjetsJson(ecrireJson(request.getProjets()));
         profil.setLanguesJson(ecrireJson(request.getLangues()));
+        profil.setInteretsJson(ecrireJson(request.getInterets()));
+        profil.setPermisConduire(request.getPermisConduire());
+        profil.setDisponibilite(request.getDisponibilite());
 
         CvProfil sauvegarde = cvProfilRepository.save(profil);
         return toResponse(sauvegarde, utilisateur);
@@ -111,6 +114,9 @@ public class CvProfilService {
         response.setCompetencesHumaines(lireJson(profil.getCompetencesHumainesJson(), String[].class));
         response.setProjets(lireJson(profil.getProjetsJson(), ProjetDto[].class));
         response.setLangues(lireJson(profil.getLanguesJson(), LangueDto[].class));
+        response.setInterets(lireJson(profil.getInteretsJson(), String[].class));
+        response.setPermisConduire(profil.getPermisConduire());
+        response.setDisponibilite(profil.getDisponibilite());
         return response;
     }
 
