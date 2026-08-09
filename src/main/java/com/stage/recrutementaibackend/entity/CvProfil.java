@@ -45,6 +45,9 @@ public class CvProfil {
     private String competencesJson;
 
     @Column(columnDefinition = "LONGTEXT")
+    private String competencesHumainesJson;
+
+    @Column(columnDefinition = "LONGTEXT")
     private String projetsJson;
 
     @Column(columnDefinition = "LONGTEXT")
@@ -146,6 +149,14 @@ public class CvProfil {
 
     public void setCompetencesJson(String competencesJson) {
         this.competencesJson = competencesJson;
+    }
+
+    public String getCompetencesHumainesJson() {
+        return competencesHumainesJson;
+    }
+
+    public void setCompetencesHumainesJson(String competencesHumainesJson) {
+        this.competencesHumainesJson = competencesHumainesJson;
     }
 
     public String getProjetsJson() {

@@ -153,7 +153,7 @@ public final class CvDtos {
 
     public static class CompetenceCvDto {
         private String nom;
-        private String niveau;
+        private Integer niveau;
 
         public String getNom() {
             return nom;
@@ -163,11 +163,11 @@ public final class CvDtos {
             this.nom = nom;
         }
 
-        public String getNiveau() {
+        public Integer getNiveau() {
             return niveau;
         }
 
-        public void setNiveau(String niveau) {
+        public void setNiveau(Integer niveau) {
             this.niveau = niveau;
         }
     }
@@ -177,6 +177,8 @@ public final class CvDtos {
         private String description;
         private String lien;
         private String technologies;
+        private String dateMois;
+        private String dateAnnee;
 
         public String getTitre() {
             return titre;
@@ -208,6 +210,22 @@ public final class CvDtos {
 
         public void setTechnologies(String technologies) {
             this.technologies = technologies;
+        }
+
+        public String getDateMois() {
+            return dateMois;
+        }
+
+        public void setDateMois(String dateMois) {
+            this.dateMois = dateMois;
+        }
+
+        public String getDateAnnee() {
+            return dateAnnee;
+        }
+
+        public void setDateAnnee(String dateAnnee) {
+            this.dateAnnee = dateAnnee;
         }
     }
 
@@ -243,6 +261,7 @@ public final class CvDtos {
         private List<ExperienceDto> experiences;
         private List<FormationDto> formations;
         private List<CompetenceCvDto> competences;
+        private List<String> competencesHumaines;
         private List<ProjetDto> projets;
         private List<LangueDto> langues;
 
@@ -260,6 +279,14 @@ public final class CvDtos {
 
         public void setLocalisation(String localisation) {
             this.localisation = localisation;
+        }
+
+        public List<String> getCompetencesHumaines() {
+            return competencesHumaines;
+        }
+
+        public void setCompetencesHumaines(List<String> competencesHumaines) {
+            this.competencesHumaines = competencesHumaines;
         }
 
         public LocalDate getDateNaissance() {
@@ -361,8 +388,17 @@ public final class CvDtos {
         private List<ExperienceDto> experiences;
         private List<FormationDto> formations;
         private List<CompetenceCvDto> competences;
+        private List<String> competencesHumaines;
         private List<ProjetDto> projets;
         private List<LangueDto> langues;
+
+        public List<String> getCompetencesHumaines() {
+            return competencesHumaines;
+        }
+
+        public void setCompetencesHumaines(List<String> competencesHumaines) {
+            this.competencesHumaines = competencesHumaines;
+        }
 
         public Long getId() {
             return id;

@@ -67,6 +67,7 @@ public class CvProfilService {
         profil.setExperiencesJson(ecrireJson(request.getExperiences()));
         profil.setFormationsJson(ecrireJson(request.getFormations()));
         profil.setCompetencesJson(ecrireJson(request.getCompetences()));
+        profil.setCompetencesHumainesJson(ecrireJson(request.getCompetencesHumaines()));
         profil.setProjetsJson(ecrireJson(request.getProjets()));
         profil.setLanguesJson(ecrireJson(request.getLangues()));
 
@@ -107,6 +108,7 @@ public class CvProfilService {
         response.setExperiences(lireJson(profil.getExperiencesJson(), ExperienceDto[].class));
         response.setFormations(lireJson(profil.getFormationsJson(), FormationDto[].class));
         response.setCompetences(lireJson(profil.getCompetencesJson(), CompetenceCvDto[].class));
+        response.setCompetencesHumaines(lireJson(profil.getCompetencesHumainesJson(), String[].class));
         response.setProjets(lireJson(profil.getProjetsJson(), ProjetDto[].class));
         response.setLangues(lireJson(profil.getLanguesJson(), LangueDto[].class));
         return response;
