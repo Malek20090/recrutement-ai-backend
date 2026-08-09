@@ -14,8 +14,11 @@ public final class CvDtos {
         private String poste;
         private String entreprise;
         private String lieu;
-        private String dateDebut;
-        private String dateFin;
+        private String typeContrat;
+        private String dateDebutMois;
+        private String dateDebutAnnee;
+        private String dateFinMois;
+        private String dateFinAnnee;
         private boolean enCours;
         private String description;
 
@@ -43,20 +46,44 @@ public final class CvDtos {
             this.lieu = lieu;
         }
 
-        public String getDateDebut() {
-            return dateDebut;
+        public String getTypeContrat() {
+            return typeContrat;
         }
 
-        public void setDateDebut(String dateDebut) {
-            this.dateDebut = dateDebut;
+        public void setTypeContrat(String typeContrat) {
+            this.typeContrat = typeContrat;
         }
 
-        public String getDateFin() {
-            return dateFin;
+        public String getDateDebutMois() {
+            return dateDebutMois;
         }
 
-        public void setDateFin(String dateFin) {
-            this.dateFin = dateFin;
+        public void setDateDebutMois(String dateDebutMois) {
+            this.dateDebutMois = dateDebutMois;
+        }
+
+        public String getDateDebutAnnee() {
+            return dateDebutAnnee;
+        }
+
+        public void setDateDebutAnnee(String dateDebutAnnee) {
+            this.dateDebutAnnee = dateDebutAnnee;
+        }
+
+        public String getDateFinMois() {
+            return dateFinMois;
+        }
+
+        public void setDateFinMois(String dateFinMois) {
+            this.dateFinMois = dateFinMois;
+        }
+
+        public String getDateFinAnnee() {
+            return dateFinAnnee;
+        }
+
+        public void setDateFinAnnee(String dateFinAnnee) {
+            this.dateFinAnnee = dateFinAnnee;
         }
 
         public boolean isEnCours() {
