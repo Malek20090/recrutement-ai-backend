@@ -106,9 +106,14 @@ public final class CvDtos {
     public static class FormationDto {
         private String diplome;
         private String etablissement;
-        private String lieu;
-        private String anneeDebut;
-        private String anneeFin;
+        private String domaine;
+        private String niveau;
+        private String dateDebutMois;
+        private String dateDebutAnnee;
+        private String dateFinMois;
+        private String dateFinAnnee;
+        private boolean enCours;
+        private String description;
 
         public String getDiplome() {
             return diplome;
@@ -126,28 +131,68 @@ public final class CvDtos {
             this.etablissement = etablissement;
         }
 
-        public String getLieu() {
-            return lieu;
+        public String getDomaine() {
+            return domaine;
         }
 
-        public void setLieu(String lieu) {
-            this.lieu = lieu;
+        public void setDomaine(String domaine) {
+            this.domaine = domaine;
         }
 
-        public String getAnneeDebut() {
-            return anneeDebut;
+        public String getNiveau() {
+            return niveau;
         }
 
-        public void setAnneeDebut(String anneeDebut) {
-            this.anneeDebut = anneeDebut;
+        public void setNiveau(String niveau) {
+            this.niveau = niveau;
         }
 
-        public String getAnneeFin() {
-            return anneeFin;
+        public String getDateDebutMois() {
+            return dateDebutMois;
         }
 
-        public void setAnneeFin(String anneeFin) {
-            this.anneeFin = anneeFin;
+        public void setDateDebutMois(String dateDebutMois) {
+            this.dateDebutMois = dateDebutMois;
+        }
+
+        public String getDateDebutAnnee() {
+            return dateDebutAnnee;
+        }
+
+        public void setDateDebutAnnee(String dateDebutAnnee) {
+            this.dateDebutAnnee = dateDebutAnnee;
+        }
+
+        public String getDateFinMois() {
+            return dateFinMois;
+        }
+
+        public void setDateFinMois(String dateFinMois) {
+            this.dateFinMois = dateFinMois;
+        }
+
+        public String getDateFinAnnee() {
+            return dateFinAnnee;
+        }
+
+        public void setDateFinAnnee(String dateFinAnnee) {
+            this.dateFinAnnee = dateFinAnnee;
+        }
+
+        public boolean isEnCours() {
+            return enCours;
+        }
+
+        public void setEnCours(boolean enCours) {
+            this.enCours = enCours;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public void setDescription(String description) {
+            this.description = description;
         }
     }
 
