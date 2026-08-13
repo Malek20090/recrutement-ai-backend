@@ -3,10 +3,12 @@ package com.stage.recrutementaibackend.service;
 import com.stage.recrutementaibackend.entity.Candidat;
 import com.stage.recrutementaibackend.entity.Candidature;
 import com.stage.recrutementaibackend.entity.Offre;
+import com.stage.recrutementaibackend.exception.BusinessException;
 import com.stage.recrutementaibackend.repository.CandidatRepository;
 import com.stage.recrutementaibackend.repository.CandidatureRepository;
 import com.stage.recrutementaibackend.repository.OffreRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -45,8 +47,33 @@ public class CandidatureService {
                 ));
     }
 
-    public Candidature ajouterCandidature(Candidature candidature) {
+    public Candidature ajouterCandidature(Candidature candidature, Authentication authentication) {
+        if (authentication != null && estRoleCandidat(authentication)) {
+            Long utilisateurId = Long.parseLong(authentication.getName());
+            Candidat candidatCourant = candidatRepository.findByUtilisateurId(utilisateurId)
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND,
+                            "Profil candidat introuvable pour cet utilisateur."
+                    ));
+            candidature.setCandidat(candidatCourant);
+        }
+
         rattacherRelations(candidature);
+
+        if (candidature.getCandidat() != null && candidature.getOffre() != null) {
+            boolean dejaPostule = candidatureRepository.findByCandidatId(candidature.getCandidat().getId())
+                    .stream()
+                    .anyMatch(existante -> existante.getOffre() != null
+                            && existante.getOffre().getId().equals(candidature.getOffre().getId()));
+
+            if (dejaPostule) {
+                throw new BusinessException(
+                        HttpStatus.CONFLICT,
+                        "CANDIDATURE_EXISTANTE",
+                        "Vous avez déjà postulé à cette offre."
+                );
+            }
+        }
 
         if (candidature.getDateCandidature() == null ||
                 candidature.getDateCandidature().isBlank()) {
@@ -116,6 +143,11 @@ public class CandidatureService {
         }
 
         candidatureRepository.deleteById(id);
+    }
+
+    private boolean estRoleCandidat(Authentication authentication) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(autorite -> "ROLE_CANDIDAT".equals(autorite.getAuthority()));
     }
 
     private void rattacherRelations(Candidature candidature) {

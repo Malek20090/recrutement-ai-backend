@@ -1,7 +1,10 @@
 package com.stage.recrutementaibackend.controller;
 
+import com.stage.recrutementaibackend.dto.OffreDtos.MatchResultDto;
+import com.stage.recrutementaibackend.dto.OffreDtos.OffreResponse;
 import com.stage.recrutementaibackend.entity.Offre;
 import com.stage.recrutementaibackend.service.OffreService;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,8 +30,8 @@ public class OffreController {
     }
 
     @GetMapping("/{id}")
-    public Offre getOffreById(@PathVariable Long id) {
-        return offreService.getOffreById(id);
+    public OffreResponse getOffreById(@PathVariable Long id) {
+        return offreService.getOffreResponseById(id);
     }
 
     @PutMapping("/{id}")
@@ -49,5 +52,43 @@ public class OffreController {
             @RequestParam String titre
     ) {
         return offreService.rechercherParTitre(titre);
+    }
+
+    @GetMapping("/{id}/similar")
+    public List<OffreResponse> getOffresSimilaires(@PathVariable Long id) {
+        return offreService.getOffresSimilaires(id, 4);
+    }
+
+    @GetMapping("/{id}/match")
+    public MatchResultDto getMatch(
+            Authentication authentication,
+            @PathVariable Long id
+    ) {
+        return offreService.calculerMatch(currentUserId(authentication), id);
+    }
+
+    @GetMapping("/sauvegardees")
+    public List<Long> getOffresSauvegardees(Authentication authentication) {
+        return offreService.getIdsSauvegardes(currentUserId(authentication));
+    }
+
+    @PostMapping("/{id}/save")
+    public void sauvegarderOffre(
+            Authentication authentication,
+            @PathVariable Long id
+    ) {
+        offreService.sauvegarderOffre(currentUserId(authentication), id);
+    }
+
+    @DeleteMapping("/{id}/save")
+    public void retirerOffreSauvegardee(
+            Authentication authentication,
+            @PathVariable Long id
+    ) {
+        offreService.retirerOffreSauvegardee(currentUserId(authentication), id);
+    }
+
+    private Long currentUserId(Authentication authentication) {
+        return Long.parseLong(authentication.getName());
     }
 }

@@ -22,6 +22,9 @@ public class Candidature {
 
     private String statut;
 
+    @Column(length = 2000)
+    private String message;
+
     public Candidature() {
     }
 
@@ -63,5 +66,13 @@ public class Candidature {
 
     public void setStatut(String statut) {
         this.statut = statut;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
     }
 }

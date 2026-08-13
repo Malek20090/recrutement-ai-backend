@@ -56,6 +56,9 @@ public class CvProfil {
     @Column(columnDefinition = "LONGTEXT")
     private String interetsJson;
 
+    @Column(columnDefinition = "LONGTEXT")
+    private String certificationsJson;
+
     private String permisConduire;
 
     private String disponibilite;
@@ -204,5 +207,13 @@ public class CvProfil {
 
     public void setLanguesJson(String languesJson) {
         this.languesJson = languesJson;
+    }
+
+    public String getCertificationsJson() {
+        return certificationsJson;
+    }
+
+    public void setCertificationsJson(String certificationsJson) {
+        this.certificationsJson = certificationsJson;
     }
 }

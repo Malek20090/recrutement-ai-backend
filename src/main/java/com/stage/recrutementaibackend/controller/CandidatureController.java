@@ -3,6 +3,7 @@ package com.stage.recrutementaibackend.controller;
 import com.stage.recrutementaibackend.entity.Candidature;
 import com.stage.recrutementaibackend.service.CandidatureService;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,9 +32,10 @@ public class CandidatureController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Candidature ajouterCandidature(
+            Authentication authentication,
             @RequestBody Candidature candidature
     ) {
-        return candidatureService.ajouterCandidature(candidature);
+        return candidatureService.ajouterCandidature(candidature, authentication);
     }
 
     @PutMapping("/{id}")

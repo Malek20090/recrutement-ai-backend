@@ -295,6 +295,36 @@ public final class CvDtos {
         }
     }
 
+    public static class CertificationDto {
+        private String nom;
+        private String organisme;
+        private String annee;
+
+        public String getNom() {
+            return nom;
+        }
+
+        public void setNom(String nom) {
+            this.nom = nom;
+        }
+
+        public String getOrganisme() {
+            return organisme;
+        }
+
+        public void setOrganisme(String organisme) {
+            this.organisme = organisme;
+        }
+
+        public String getAnnee() {
+            return annee;
+        }
+
+        public void setAnnee(String annee) {
+            this.annee = annee;
+        }
+    }
+
     public static class CvProfilRequest {
         private String titreProfessionnel;
         private String localisation;
@@ -310,8 +340,17 @@ public final class CvDtos {
         private List<ProjetDto> projets;
         private List<LangueDto> langues;
         private List<String> interets;
+        private List<CertificationDto> certifications;
         private String permisConduire;
         private String disponibilite;
+
+        public List<CertificationDto> getCertifications() {
+            return certifications;
+        }
+
+        public void setCertifications(List<CertificationDto> certifications) {
+            this.certifications = certifications;
+        }
 
         public String getTitreProfessionnel() {
             return titreProfessionnel;
@@ -464,8 +503,17 @@ public final class CvDtos {
         private List<ProjetDto> projets;
         private List<LangueDto> langues;
         private List<String> interets;
+        private List<CertificationDto> certifications;
         private String permisConduire;
         private String disponibilite;
+
+        public List<CertificationDto> getCertifications() {
+            return certifications;
+        }
+
+        public void setCertifications(List<CertificationDto> certifications) {
+            this.certifications = certifications;
+        }
 
         public List<String> getCompetencesHumaines() {
             return competencesHumaines;

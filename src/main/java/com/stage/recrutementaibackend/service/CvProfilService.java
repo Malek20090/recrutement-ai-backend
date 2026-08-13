@@ -2,6 +2,7 @@ package com.stage.recrutementaibackend.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.stage.recrutementaibackend.dto.CvDtos.CertificationDto;
 import com.stage.recrutementaibackend.dto.CvDtos.CompetenceCvDto;
 import com.stage.recrutementaibackend.dto.CvDtos.CvProfilRequest;
 import com.stage.recrutementaibackend.dto.CvDtos.CvProfilResponse;
@@ -71,6 +72,7 @@ public class CvProfilService {
         profil.setProjetsJson(ecrireJson(request.getProjets()));
         profil.setLanguesJson(ecrireJson(request.getLangues()));
         profil.setInteretsJson(ecrireJson(request.getInterets()));
+        profil.setCertificationsJson(ecrireJson(request.getCertifications()));
         profil.setPermisConduire(request.getPermisConduire());
         profil.setDisponibilite(request.getDisponibilite());
 
@@ -115,6 +117,7 @@ public class CvProfilService {
         response.setProjets(lireJson(profil.getProjetsJson(), ProjetDto[].class));
         response.setLangues(lireJson(profil.getLanguesJson(), LangueDto[].class));
         response.setInterets(lireJson(profil.getInteretsJson(), String[].class));
+        response.setCertifications(lireJson(profil.getCertificationsJson(), CertificationDto[].class));
         response.setPermisConduire(profil.getPermisConduire());
         response.setDisponibilite(profil.getDisponibilite());
         return response;
