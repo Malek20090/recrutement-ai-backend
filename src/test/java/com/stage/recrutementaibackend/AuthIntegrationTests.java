@@ -238,6 +238,54 @@ class AuthIntegrationTests {
                 .andExpect(status().isOk());
     }
 
+    /**
+     * Régression pour la faille corrigée le 09/09/2026 : avant l'ajout de
+     * @EnableMethodSecurity + @PreAuthorize, n'importe quel utilisateur
+     * authentifié (même un CANDIDAT) pouvait appeler ces endpoints réservés
+     * au staff — y compris /api/utilisateurs/{id}/role, qui permettait à un
+     * candidat de se promouvoir lui-même ADMIN.
+     */
+    @Test
+    void roleBasedAccessControlBlocksCandidatFromStaffEndpoints() throws Exception {
+        mockMvc.perform(get("/api/utilisateurs")
+                        .with(user("1").roles("CANDIDAT")))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(patch("/api/utilisateurs/1/role")
+                        .with(user("1").roles("CANDIDAT"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("role", "ADMIN"))))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/candidats")
+                        .with(user("1").roles("CANDIDAT")))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/candidatures")
+                        .with(user("1").roles("CANDIDAT")))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/offres")
+                        .with(user("1").roles("CANDIDAT"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/candidatures")
+                        .with(user("1").roles("RECRUTEUR"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/candidatures")
+                        .with(user("1").roles("RECRUTEUR")))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/candidatures")
+                        .with(user("1").roles("ADMIN")))
+                .andExpect(status().isOk());
+    }
+
     private org.springframework.test.web.servlet.ResultActions register(
             String email,
             String role,

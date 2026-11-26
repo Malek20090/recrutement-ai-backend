@@ -35,9 +35,20 @@ public class Utilisateur {
 
     private boolean actif = true;
 
+    @Column(name = "entreprise_id")
+    private Long entrepriseId;
+
     private LocalDateTime dateCreation;
 
     private LocalDateTime dateModification;
+
+    /**
+     * Sécurité du compte (Admin > Paramètres > Sécurité) — renseigné
+     * uniquement par SecuriteService.changerMotDePasse(). Reste null pour un
+     * compte dont le mot de passe n'a jamais été changé via le nouvel
+     * endpoint self-service (aucune date n'est inventée pour l'historique).
+     */
+    private LocalDateTime dateDernierChangementMdp;
 
     public Utilisateur() {
     }
@@ -121,6 +132,14 @@ public class Utilisateur {
         this.actif = actif;
     }
 
+    public Long getEntrepriseId() {
+        return entrepriseId;
+    }
+
+    public void setEntrepriseId(Long entrepriseId) {
+        this.entrepriseId = entrepriseId;
+    }
+
     public LocalDateTime getDateCreation() {
         return dateCreation;
     }
@@ -135,5 +154,13 @@ public class Utilisateur {
 
     public void setDateModification(LocalDateTime dateModification) {
         this.dateModification = dateModification;
+    }
+
+    public LocalDateTime getDateDernierChangementMdp() {
+        return dateDernierChangementMdp;
+    }
+
+    public void setDateDernierChangementMdp(LocalDateTime dateDernierChangementMdp) {
+        this.dateDernierChangementMdp = dateDernierChangementMdp;
     }
 }

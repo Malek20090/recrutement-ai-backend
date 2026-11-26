@@ -7,6 +7,7 @@ import com.stage.recrutementaibackend.dto.CvDtos.CvProfilResponse;
 import com.stage.recrutementaibackend.dto.OffreDtos.EntrepriseDto;
 import com.stage.recrutementaibackend.dto.OffreDtos.LangueRequiseDto;
 import com.stage.recrutementaibackend.dto.OffreDtos.MatchResultDto;
+import com.stage.recrutementaibackend.dto.OffreDtos.OffreRequest;
 import com.stage.recrutementaibackend.dto.OffreDtos.OffreResponse;
 import com.stage.recrutementaibackend.entity.Candidat;
 import com.stage.recrutementaibackend.entity.Entreprise;
@@ -19,6 +20,7 @@ import com.stage.recrutementaibackend.repository.EntrepriseRepository;
 import com.stage.recrutementaibackend.repository.OffreRepository;
 import com.stage.recrutementaibackend.repository.OffreSauvegardeeRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,6 +43,7 @@ public class OffreService {
     private final CvProfilService cvProfilService;
     private final MatchingService matchingService;
     private final ObjectMapper objectMapper;
+    private final AccesEntrepriseService accesEntrepriseService;
 
     public OffreService(
             OffreRepository offreRepository,
@@ -50,7 +53,8 @@ public class OffreService {
             CandidatRepository candidatRepository,
             CvProfilService cvProfilService,
             MatchingService matchingService,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            AccesEntrepriseService accesEntrepriseService
     ) {
         this.offreRepository = offreRepository;
         this.entrepriseRepository = entrepriseRepository;
@@ -60,14 +64,35 @@ public class OffreService {
         this.cvProfilService = cvProfilService;
         this.matchingService = matchingService;
         this.objectMapper = objectMapper;
+        this.accesEntrepriseService = accesEntrepriseService;
     }
 
-    public List<Offre> getAllOffres() {
-        return offreRepository.findAll();
+    /**
+     * Fonctionnalité ajoutée (isolation multi-entreprise) : pour un
+     * recruteur/manager rattaché à une entreprise, ne renvoie que les offres
+     * de SA propre entreprise (utilisé par la page de gestion "Offres" du
+     * recruteur). Pour tout le monde d'autre — candidat, non authentifié,
+     * ADMIN, ou compte sans entreprise rattachée — le comportement
+     * historique est préservé : toutes les offres, tous statuts confondus
+     * (utilisé par la page de recherche d'offres du candidat, qui doit
+     * pouvoir parcourir les offres de toutes les entreprises).
+     */
+    public List<OffreResponse> getAllOffres(Authentication authentication) {
+        Long entrepriseId = accesEntrepriseService.entrepriseConnecte(authentication);
+
+        List<Offre> offres = entrepriseId == null
+                ? offreRepository.findAll()
+                : offreRepository.findByEntrepriseId(entrepriseId);
+
+        return offres.stream()
+                .map(this::versReponse)
+                .toList();
     }
 
-    public Offre ajouterOffre(Offre offre) {
-        return offreRepository.save(offre);
+    public OffreResponse ajouterOffre(OffreRequest request) {
+        Offre offre = new Offre();
+        appliquerRequete(offre, request);
+        return versReponse(offreRepository.save(offre));
     }
 
     public Offre getOffreById(Long id) {
@@ -76,23 +101,111 @@ public class OffreService {
                         new RuntimeException("Offre introuvable avec l'id : " + id));
     }
 
-    public Offre modifierOffre(Long id, Offre offre) {
-
+    public OffreResponse modifierOffre(Long id, OffreRequest request, Authentication authentication) {
         Offre offreExistante = offreRepository.findById(id)
                 .orElseThrow(() ->
                         new RuntimeException("Offre introuvable"));
 
-        offreExistante.setTitre(offre.getTitre());
-        offreExistante.setDescription(offre.getDescription());
-        offreExistante.setEntreprise(offre.getEntreprise());
-        offreExistante.setVille(offre.getVille());
-        offreExistante.setSalaire(offre.getSalaire());
-        offreExistante.setDatePublication(offre.getDatePublication());
+        accesEntrepriseService.verifierAppartenance(authentication, offreExistante.getEntrepriseId());
 
-        return offreRepository.save(offreExistante);
+        appliquerRequete(offreExistante, request);
+
+        return versReponse(offreRepository.save(offreExistante));
     }
 
-    public void supprimerOffre(Long id) {
+    private void appliquerRequete(Offre cible, OffreRequest request) {
+        cible.setTitre(request.getTitre());
+        cible.setDescription(request.getDescription());
+        cible.setVille(request.getVille());
+        cible.setSalaire(request.getSalaire());
+        cible.setSalaireMin(request.getSalaireMin());
+        cible.setSalaireMax(request.getSalaireMax());
+        cible.setDatePublication(request.getDatePublication());
+        cible.setDateExpiration(request.getDateExpiration());
+        cible.setTypeContrat(request.getTypeContrat());
+        cible.setModeTravail(request.getModeTravail());
+        cible.setNiveauExperience(request.getNiveauExperience());
+        cible.setExperienceMinAnnees(request.getExperienceMinAnnees());
+        cible.setNiveauEtudes(request.getNiveauEtudes());
+        cible.setReference(request.getReference());
+        cible.setStatut(request.getStatut());
+        cible.setResponsabilitesJson(versJson(request.getResponsabilites()));
+        cible.setPrerequisJson(versJson(request.getPrerequis()));
+        cible.setCompetencesObligatoiresJson(versJson(request.getCompetencesObligatoires()));
+        cible.setCompetencesSouhaiteesJson(versJson(request.getCompetencesSouhaitees()));
+        cible.setLanguesRequisesJson(versJson(request.getLanguesRequises()));
+        cible.setAvantagesJson(versJson(request.getAvantages()));
+
+        Long entrepriseId = resoudreEntreprise(request.getEntreprise());
+        cible.setEntrepriseId(entrepriseId);
+        cible.setEntreprise(request.getEntreprise() != null ? request.getEntreprise().getNom() : null);
+    }
+
+    private Long resoudreEntreprise(EntrepriseDto dto) {
+        if (dto == null || (estVide(dto.getNom()) && dto.getId() == null)) {
+            return null;
+        }
+
+        Entreprise entreprise = null;
+
+        if (dto.getId() != null) {
+            entreprise = entrepriseRepository.findById(dto.getId()).orElse(null);
+        }
+
+        if (entreprise == null && !estVide(dto.getNom())) {
+            entreprise = entrepriseRepository.findByNomIgnoreCase(dto.getNom().trim()).orElse(null);
+        }
+
+        if (entreprise == null) {
+            entreprise = new Entreprise();
+        }
+
+        if (!estVide(dto.getNom())) {
+            entreprise.setNom(dto.getNom().trim());
+        }
+
+        entreprise.setLogoUrl(videVersNull(dto.getLogoUrl()));
+        entreprise.setSecteur(videVersNull(dto.getSecteur()));
+        entreprise.setSiteWeb(videVersNull(dto.getSiteWeb()));
+        entreprise.setLocalisation(videVersNull(dto.getLocalisation()));
+        entreprise.setDescription(videVersNull(dto.getDescription()));
+        entreprise.setTaille(videVersNull(dto.getTaille()));
+        entreprise.setContactNom(videVersNull(dto.getContactNom()));
+        entreprise.setContactEmail(videVersNull(dto.getContactEmail()));
+        entreprise.setContactTelephone(videVersNull(dto.getContactTelephone()));
+        entreprise.setContactPoste(videVersNull(dto.getContactPoste()));
+
+        if (dto.getAnneeCreation() != null) {
+            entreprise.setAnneeCreation(dto.getAnneeCreation());
+        }
+
+        return entrepriseRepository.save(entreprise).getId();
+    }
+
+    private boolean estVide(String valeur) {
+        return valeur == null || valeur.isBlank();
+    }
+
+    private String videVersNull(String valeur) {
+        return estVide(valeur) ? null : valeur.trim();
+    }
+
+    private String versJson(Object valeur) {
+        if (valeur == null || (valeur instanceof List<?> liste && liste.isEmpty())) {
+            return null;
+        }
+
+        try {
+            return objectMapper.writeValueAsString(valeur);
+        } catch (JsonProcessingException exception) {
+            return null;
+        }
+    }
+
+    public void supprimerOffre(Long id, Authentication authentication) {
+        Offre offre = getOffreById(id);
+        accesEntrepriseService.verifierAppartenance(authentication, offre.getEntrepriseId());
+
         offreRepository.deleteById(id);
     }
 
@@ -232,6 +345,10 @@ public class OffreService {
                 dto.setDescription(entreprise.getDescription());
                 dto.setTaille(entreprise.getTaille());
                 dto.setAnneeCreation(entreprise.getAnneeCreation());
+                dto.setContactNom(entreprise.getContactNom());
+                dto.setContactEmail(entreprise.getContactEmail());
+                dto.setContactTelephone(entreprise.getContactTelephone());
+                dto.setContactPoste(entreprise.getContactPoste());
                 return dto;
             }
         }

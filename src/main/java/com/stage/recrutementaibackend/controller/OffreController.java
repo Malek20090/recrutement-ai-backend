@@ -1,9 +1,11 @@
 package com.stage.recrutementaibackend.controller;
 
 import com.stage.recrutementaibackend.dto.OffreDtos.MatchResultDto;
+import com.stage.recrutementaibackend.dto.OffreDtos.OffreRequest;
 import com.stage.recrutementaibackend.dto.OffreDtos.OffreResponse;
 import com.stage.recrutementaibackend.entity.Offre;
 import com.stage.recrutementaibackend.service.OffreService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,12 +22,13 @@ public class OffreController {
     }
 
     @GetMapping
-    public List<Offre> getAllOffres() {
-        return offreService.getAllOffres();
+    public List<OffreResponse> getAllOffres(Authentication authentication) {
+        return offreService.getAllOffres(authentication);
     }
 
     @PostMapping
-    public Offre ajouterOffre(@RequestBody Offre offre) {
+    @PreAuthorize("hasAnyRole('RECRUTEUR', 'ADMIN')")
+    public OffreResponse ajouterOffre(@RequestBody OffreRequest offre) {
         return offreService.ajouterOffre(offre);
     }
 
@@ -35,16 +38,19 @@ public class OffreController {
     }
 
     @PutMapping("/{id}")
-    public Offre modifierOffre(
+    @PreAuthorize("hasAnyRole('RECRUTEUR', 'ADMIN')")
+    public OffreResponse modifierOffre(
+            Authentication authentication,
             @PathVariable Long id,
-            @RequestBody Offre offre
+            @RequestBody OffreRequest offre
     ) {
-        return offreService.modifierOffre(id, offre);
+        return offreService.modifierOffre(id, offre, authentication);
     }
 
     @DeleteMapping("/{id}")
-    public void supprimerOffre(@PathVariable Long id) {
-        offreService.supprimerOffre(id);
+    @PreAuthorize("hasAnyRole('RECRUTEUR', 'ADMIN')")
+    public void supprimerOffre(Authentication authentication, @PathVariable Long id) {
+        offreService.supprimerOffre(id, authentication);
     }
 
     @GetMapping("/recherche")

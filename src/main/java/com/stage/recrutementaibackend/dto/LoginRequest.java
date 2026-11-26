@@ -14,6 +14,8 @@ public class LoginRequest {
     @NotBlank(message = "Le mot de passe est obligatoire.")
     private String motDePasse;
 
+    private String captchaToken;
+
     public LoginRequest() {
     }
 
@@ -31,5 +33,13 @@ public class LoginRequest {
 
     public void setMotDePasse(String motDePasse) {
         this.motDePasse = motDePasse;
+    }
+
+    public String getCaptchaToken() {
+        return captchaToken;
+    }
+
+    public void setCaptchaToken(String captchaToken) {
+        this.captchaToken = captchaToken;
     }
 }

@@ -1,6 +1,12 @@
 HELP.md
 target/
 .env
+# Fichier de secrets locaux (cles OAuth, reCAPTCHA, mot de passe Gmail, cle
+# Gemini) : uniquement a la racine du projet (pas
+# src/main/resources/application.properties, qui reste versionne). Spring
+# Boot le charge automatiquement au demarrage sans configuration
+# supplementaire, et il ne doit JAMAIS etre commite.
+/application.properties
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
@@ -32,3 +38,5 @@ build/
 
 ### VS Code ###
 .vscode/
+
+uploads/

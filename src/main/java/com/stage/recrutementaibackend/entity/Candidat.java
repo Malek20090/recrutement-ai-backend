@@ -16,6 +16,21 @@ public class Candidat {
     private String email;
     private String telephone;
 
+    /**
+     * Fonctionnalité ajoutée (fiche candidat recruteur) : statut de
+     * disponibilité du candidat, distinct du statut d'une candidature
+     * précise. Colonne additive avec valeur par défaut — jamais laissée
+     * "inconnue" pour un candidat existant, voir V19__candidat_statut_source.
+     */
+    private String statut = "DISPONIBLE";
+
+    /**
+     * Fonctionnalité ajoutée : d'où provient ce candidat (LinkedIn, site
+     * carrière, recommandation...). Saisi manuellement par le recruteur,
+     * jamais déduit — reste null tant qu'il n'a pas été renseigné.
+     */
+    private String source;
+
     @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "utilisateur_id", unique = true)
     @JsonIgnore
@@ -62,6 +77,22 @@ public class Candidat {
 
     public void setTelephone(String telephone) {
         this.telephone = telephone;
+    }
+
+    public String getStatut() {
+        return statut;
+    }
+
+    public void setStatut(String statut) {
+        this.statut = statut;
+    }
+
+    public String getSource() {
+        return source;
+    }
+
+    public void setSource(String source) {
+        this.source = source;
     }
 
     public Utilisateur getUtilisateur() {

@@ -4,13 +4,20 @@ import com.stage.recrutementaibackend.dto.UtilisateurActifRequest;
 import com.stage.recrutementaibackend.dto.UtilisateurRoleRequest;
 import com.stage.recrutementaibackend.entity.Utilisateur;
 import com.stage.recrutementaibackend.service.UtilisateurService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Gestion des comptes utilisateurs : réservée aux administrateurs, car ces
+ * opérations permettent de changer le rôle ou de désactiver n'importe quel
+ * compte (y compris promouvoir un compte en ADMIN).
+ */
 @RestController
 @RequestMapping("/api/utilisateurs")
-public class UtilisateurController {
+@PreAuthorize("hasRole('ADMIN')")
+public class  UtilisateurController {
 
     private final UtilisateurService utilisateurService;
 

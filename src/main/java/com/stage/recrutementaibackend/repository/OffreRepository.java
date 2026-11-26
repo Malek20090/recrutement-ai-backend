@@ -9,4 +9,6 @@ public interface OffreRepository extends JpaRepository<Offre, Long> {
 
     List<Offre> findByTitreContainingIgnoreCase(String titre);
 
+    List<Offre> findByEntrepriseId(Long entrepriseId);
+
 }

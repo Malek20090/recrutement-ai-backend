@@ -2,8 +2,8 @@ package com.stage.recrutementaibackend.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
-import java.util.List;
 import java.util.Map;
 
 public final class WebAuthnDtos {
@@ -12,6 +12,11 @@ public final class WebAuthnDtos {
     }
 
     public static class OptionsRequest {
+        /**
+         * Sert a retrouver le compte (REGISTER : compte deja cree via le
+         * formulaire d'inscription ; AUTHENTICATE : recherche des
+         * credentials deja enregistrees pour construire allowCredentials).
+         */
         @NotBlank(message = "L'email est obligatoire.")
         @Email(message = "L'email est invalide.")
         private String email;
@@ -35,62 +40,12 @@ public final class WebAuthnDtos {
         }
     }
 
-    public static class OptionsResponse {
-        private String challenge;
-        private String rpId;
-        private String rpName;
-        private String userId;
-        private String userName;
-        private long timeout;
-        private List<String> allowedOrigins;
-
-        public OptionsResponse(
-                String challenge,
-                String rpId,
-                String rpName,
-                String userId,
-                String userName,
-                long timeout,
-                List<String> allowedOrigins
-        ) {
-            this.challenge = challenge;
-            this.rpId = rpId;
-            this.rpName = rpName;
-            this.userId = userId;
-            this.userName = userName;
-            this.timeout = timeout;
-            this.allowedOrigins = allowedOrigins;
-        }
-
-        public String getChallenge() {
-            return challenge;
-        }
-
-        public String getRpId() {
-            return rpId;
-        }
-
-        public String getRpName() {
-            return rpName;
-        }
-
-        public String getUserId() {
-            return userId;
-        }
-
-        public String getUserName() {
-            return userName;
-        }
-
-        public long getTimeout() {
-            return timeout;
-        }
-
-        public List<String> getAllowedOrigins() {
-            return allowedOrigins;
-        }
-    }
-
+    /**
+     * Le corps de la reponse WebAuthn du navigateur est transmis tel quel
+     * (format JSON standard PublicKeyCredential.toJSON()) sous forme de Map,
+     * puis re-serialise pour etre passe a webauthn4j
+     * (parseRegistrationResponseJSON / parseAuthenticationResponseJSON).
+     */
     public static class VerifyRequest {
         @NotBlank(message = "Le challenge est obligatoire.")
         private String challenge;
@@ -98,6 +53,7 @@ public final class WebAuthnDtos {
         @NotBlank(message = "L'origine est obligatoire.")
         private String origin;
 
+        @NotNull(message = "La credential est obligatoire.")
         private Map<String, Object> credential;
 
         public String getChallenge() {

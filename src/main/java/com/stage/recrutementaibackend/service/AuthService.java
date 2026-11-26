@@ -35,6 +35,7 @@ public class AuthService {
     private final TokenHashService tokenHashService;
     private final CaptchaService captchaService;
     private final CandidatService candidatService;
+    private final SecurityAuditService securityAuditService;
     private final long refreshExpirationMillis;
 
     public AuthService(
@@ -45,6 +46,7 @@ public class AuthService {
             TokenHashService tokenHashService,
             CaptchaService captchaService,
             CandidatService candidatService,
+            SecurityAuditService securityAuditService,
             @Value("${jwt.refresh-expiration}") long refreshExpirationMillis
     ) {
         this.utilisateurRepository = utilisateurRepository;
@@ -54,6 +56,7 @@ public class AuthService {
         this.tokenHashService = tokenHashService;
         this.captchaService = captchaService;
         this.candidatService = candidatService;
+        this.securityAuditService = securityAuditService;
         this.refreshExpirationMillis = refreshExpirationMillis;
     }
 
@@ -108,11 +111,32 @@ public class AuthService {
 
     @Transactional
     public LoginResponse login(LoginRequest request) {
+        return login(request, null, null);
+    }
+
+    /**
+     * Fonctionnalité ajoutée (détection d'activité inhabituelle) : trace
+     * chaque tentative de connexion, réussie ou échouée, dans
+     * SecurityAuditService#enregistrerConnexion — sans jamais modifier le
+     * comportement ni les exceptions levées à l'identique de l'implémentation
+     * d'origine.
+     */
+    @Transactional
+    public LoginResponse login(LoginRequest request, String ip, String userAgent) {
+        captchaService.verifyRegisterToken(request.getCaptchaToken());
+
         String normalizedEmail = normalizeEmail(request.getEmail());
-        Utilisateur utilisateur = utilisateurRepository.findByEmailIgnoreCase(normalizedEmail)
-                .orElseThrow(() -> new BadCredentialsException("Bad credentials"));
+        Utilisateur utilisateur = utilisateurRepository.findByEmailIgnoreCase(normalizedEmail).orElse(null);
+
+        if (utilisateur == null) {
+            securityAuditService.enregistrerConnexion(null, normalizedEmail, false, "EMAIL_INCONNU", ip, userAgent);
+            throw new BadCredentialsException("Bad credentials");
+        }
 
         if (!utilisateur.isActif()) {
+            securityAuditService.enregistrerConnexion(
+                    utilisateur.getId(), normalizedEmail, false, "COMPTE_INACTIF", ip, userAgent
+            );
             throw new BusinessException(
                     HttpStatus.FORBIDDEN,
                     "ACCOUNT_BLOCKED",
@@ -121,9 +145,13 @@ public class AuthService {
         }
 
         if (!passwordEncoder.matches(request.getMotDePasse(), utilisateur.getMotDePasse())) {
+            securityAuditService.enregistrerConnexion(
+                    utilisateur.getId(), normalizedEmail, false, "MOT_DE_PASSE_INVALIDE", ip, userAgent
+            );
             throw new BadCredentialsException("Bad credentials");
         }
 
+        securityAuditService.enregistrerConnexion(utilisateur.getId(), normalizedEmail, true, null, ip, userAgent);
         return issueTokens(utilisateur);
     }
 

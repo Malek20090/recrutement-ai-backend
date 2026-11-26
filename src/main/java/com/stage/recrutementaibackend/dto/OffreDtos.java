@@ -17,6 +17,10 @@ public final class OffreDtos {
         private String description;
         private String taille;
         private Integer anneeCreation;
+        private String contactNom;
+        private String contactEmail;
+        private String contactTelephone;
+        private String contactPoste;
 
         public Long getId() {
             return id;
@@ -88,6 +92,38 @@ public final class OffreDtos {
 
         public void setAnneeCreation(Integer anneeCreation) {
             this.anneeCreation = anneeCreation;
+        }
+
+        public String getContactNom() {
+            return contactNom;
+        }
+
+        public void setContactNom(String contactNom) {
+            this.contactNom = contactNom;
+        }
+
+        public String getContactEmail() {
+            return contactEmail;
+        }
+
+        public void setContactEmail(String contactEmail) {
+            this.contactEmail = contactEmail;
+        }
+
+        public String getContactTelephone() {
+            return contactTelephone;
+        }
+
+        public void setContactTelephone(String contactTelephone) {
+            this.contactTelephone = contactTelephone;
+        }
+
+        public String getContactPoste() {
+            return contactPoste;
+        }
+
+        public void setContactPoste(String contactPoste) {
+            this.contactPoste = contactPoste;
         }
     }
 
@@ -336,6 +372,207 @@ public final class OffreDtos {
 
         public void setNombreCandidatures(int nombreCandidatures) {
             this.nombreCandidatures = nombreCandidatures;
+        }
+    }
+
+    public static class OffreRequest {
+        private String titre;
+        private String description;
+        private EntrepriseDto entreprise;
+        private String ville;
+        private Double salaire;
+        private Double salaireMin;
+        private Double salaireMax;
+        private String datePublication;
+        private String typeContrat;
+        private String modeTravail;
+        private String niveauExperience;
+        private Integer experienceMinAnnees;
+        private String niveauEtudes;
+        private List<String> responsabilites = List.of();
+        private List<String> prerequis = List.of();
+        private List<String> competencesObligatoires = List.of();
+        private List<String> competencesSouhaitees = List.of();
+        private List<LangueRequiseDto> languesRequises = List.of();
+        private List<String> avantages = List.of();
+        private String dateExpiration;
+        private String reference;
+        private String statut;
+
+        public String getTitre() {
+            return titre;
+        }
+
+        public void setTitre(String titre) {
+            this.titre = titre;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public void setDescription(String description) {
+            this.description = description;
+        }
+
+        public EntrepriseDto getEntreprise() {
+            return entreprise;
+        }
+
+        public void setEntreprise(EntrepriseDto entreprise) {
+            this.entreprise = entreprise;
+        }
+
+        public String getVille() {
+            return ville;
+        }
+
+        public void setVille(String ville) {
+            this.ville = ville;
+        }
+
+        public Double getSalaire() {
+            return salaire;
+        }
+
+        public void setSalaire(Double salaire) {
+            this.salaire = salaire;
+        }
+
+        public Double getSalaireMin() {
+            return salaireMin;
+        }
+
+        public void setSalaireMin(Double salaireMin) {
+            this.salaireMin = salaireMin;
+        }
+
+        public Double getSalaireMax() {
+            return salaireMax;
+        }
+
+        public void setSalaireMax(Double salaireMax) {
+            this.salaireMax = salaireMax;
+        }
+
+        public String getDatePublication() {
+            return datePublication;
+        }
+
+        public void setDatePublication(String datePublication) {
+            this.datePublication = datePublication;
+        }
+
+        public String getTypeContrat() {
+            return typeContrat;
+        }
+
+        public void setTypeContrat(String typeContrat) {
+            this.typeContrat = typeContrat;
+        }
+
+        public String getModeTravail() {
+            return modeTravail;
+        }
+
+        public void setModeTravail(String modeTravail) {
+            this.modeTravail = modeTravail;
+        }
+
+        public String getNiveauExperience() {
+            return niveauExperience;
+        }
+
+        public void setNiveauExperience(String niveauExperience) {
+            this.niveauExperience = niveauExperience;
+        }
+
+        public Integer getExperienceMinAnnees() {
+            return experienceMinAnnees;
+        }
+
+        public void setExperienceMinAnnees(Integer experienceMinAnnees) {
+            this.experienceMinAnnees = experienceMinAnnees;
+        }
+
+        public String getNiveauEtudes() {
+            return niveauEtudes;
+        }
+
+        public void setNiveauEtudes(String niveauEtudes) {
+            this.niveauEtudes = niveauEtudes;
+        }
+
+        public List<String> getResponsabilites() {
+            return responsabilites;
+        }
+
+        public void setResponsabilites(List<String> responsabilites) {
+            this.responsabilites = responsabilites;
+        }
+
+        public List<String> getPrerequis() {
+            return prerequis;
+        }
+
+        public void setPrerequis(List<String> prerequis) {
+            this.prerequis = prerequis;
+        }
+
+        public List<String> getCompetencesObligatoires() {
+            return competencesObligatoires;
+        }
+
+        public void setCompetencesObligatoires(List<String> competencesObligatoires) {
+            this.competencesObligatoires = competencesObligatoires;
+        }
+
+        public List<String> getCompetencesSouhaitees() {
+            return competencesSouhaitees;
+        }
+
+        public void setCompetencesSouhaitees(List<String> competencesSouhaitees) {
+            this.competencesSouhaitees = competencesSouhaitees;
+        }
+
+        public List<LangueRequiseDto> getLanguesRequises() {
+            return languesRequises;
+        }
+
+        public void setLanguesRequises(List<LangueRequiseDto> languesRequises) {
+            this.languesRequises = languesRequises;
+        }
+
+        public List<String> getAvantages() {
+            return avantages;
+        }
+
+        public void setAvantages(List<String> avantages) {
+            this.avantages = avantages;
+        }
+
+        public String getDateExpiration() {
+            return dateExpiration;
+        }
+
+        public void setDateExpiration(String dateExpiration) {
+            this.dateExpiration = dateExpiration;
+        }
+
+        public String getReference() {
+            return reference;
+        }
+
+        public void setReference(String reference) {
+            this.reference = reference;
+        }
+
+        public String getStatut() {
+            return statut;
+        }
+
+        public void setStatut(String statut) {
+            this.statut = statut;
         }
     }
 

@@ -2,6 +2,8 @@ package com.stage.recrutementaibackend.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "entreprises")
 public class Entreprise {
@@ -27,7 +29,43 @@ public class Entreprise {
 
     private Integer anneeCreation;
 
+    private String contactNom;
+
+    private String contactEmail;
+
+    private String contactTelephone;
+
+    private String contactPoste;
+
+    @Column(columnDefinition = "LONGTEXT")
+    private String technologiesJson;
+
+    private String linkedinUrl;
+
+    private String facebookUrl;
+
+    private String instagramUrl;
+
+    private String twitterUrl;
+
+    private Integer employeeCount;
+
+    private String coverImageUrl;
+
+    private boolean active = true;
+
+    private boolean verified = false;
+
+    private LocalDateTime createdAt;
+
     public Entreprise() {
+    }
+
+    @PrePersist
+    public void prePersist() {
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
     }
 
     public Long getId() {
@@ -100,5 +138,117 @@ public class Entreprise {
 
     public void setAnneeCreation(Integer anneeCreation) {
         this.anneeCreation = anneeCreation;
+    }
+
+    public String getContactNom() {
+        return contactNom;
+    }
+
+    public void setContactNom(String contactNom) {
+        this.contactNom = contactNom;
+    }
+
+    public String getContactEmail() {
+        return contactEmail;
+    }
+
+    public void setContactEmail(String contactEmail) {
+        this.contactEmail = contactEmail;
+    }
+
+    public String getContactTelephone() {
+        return contactTelephone;
+    }
+
+    public void setContactTelephone(String contactTelephone) {
+        this.contactTelephone = contactTelephone;
+    }
+
+    public String getContactPoste() {
+        return contactPoste;
+    }
+
+    public void setContactPoste(String contactPoste) {
+        this.contactPoste = contactPoste;
+    }
+
+    public String getTechnologiesJson() {
+        return technologiesJson;
+    }
+
+    public void setTechnologiesJson(String technologiesJson) {
+        this.technologiesJson = technologiesJson;
+    }
+
+    public String getLinkedinUrl() {
+        return linkedinUrl;
+    }
+
+    public void setLinkedinUrl(String linkedinUrl) {
+        this.linkedinUrl = linkedinUrl;
+    }
+
+    public String getFacebookUrl() {
+        return facebookUrl;
+    }
+
+    public void setFacebookUrl(String facebookUrl) {
+        this.facebookUrl = facebookUrl;
+    }
+
+    public String getInstagramUrl() {
+        return instagramUrl;
+    }
+
+    public void setInstagramUrl(String instagramUrl) {
+        this.instagramUrl = instagramUrl;
+    }
+
+    public String getTwitterUrl() {
+        return twitterUrl;
+    }
+
+    public void setTwitterUrl(String twitterUrl) {
+        this.twitterUrl = twitterUrl;
+    }
+
+    public Integer getEmployeeCount() {
+        return employeeCount;
+    }
+
+    public void setEmployeeCount(Integer employeeCount) {
+        this.employeeCount = employeeCount;
+    }
+
+    public String getCoverImageUrl() {
+        return coverImageUrl;
+    }
+
+    public void setCoverImageUrl(String coverImageUrl) {
+        this.coverImageUrl = coverImageUrl;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    public boolean isVerified() {
+        return verified;
+    }
+
+    public void setVerified(boolean verified) {
+        this.verified = verified;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }

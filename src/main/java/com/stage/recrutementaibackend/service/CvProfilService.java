@@ -45,6 +45,20 @@ public class CvProfilService {
         return toResponse(profil, utilisateur);
     }
 
+    /**
+     * Fonctionnalité ajoutée (fiche candidat recruteur) : consultation en
+     * lecture seule du CV structuré d'un candidat par un recruteur, sans
+     * créer de profil vide si le candidat n'en a jamais rempli un — renvoie
+     * null dans ce cas plutôt que d'inventer un CV, voir
+     * CandidatService#getDetail.
+     */
+    @Transactional(readOnly = true)
+    public CvProfilResponse getByUtilisateurId(Long utilisateurId) {
+        return cvProfilRepository.findByUtilisateurId(utilisateurId)
+                .map(profil -> toResponse(profil, trouverUtilisateur(utilisateurId)))
+                .orElse(null);
+    }
+
     @Transactional
     public CvProfilResponse enregistrer(
             Long utilisateurId,
